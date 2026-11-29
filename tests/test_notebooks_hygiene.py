@@ -15,7 +15,7 @@ def _is_starter_notebook(nb_path: Path) -> bool:
     name = nb_path.name
     return (
         "STUDENT" in name
-        or name.startswith(("W02_Thu_", "W03_Thu_", "W04_Thu_", "W05_Thu_", "W07_Thu_"))
+        or name.startswith(("W02_Thu_", "W03_Thu_", "W04_Thu_", "W05_Thu_", "W07_Thu_", "W08_Thu_"))
     )
 
 

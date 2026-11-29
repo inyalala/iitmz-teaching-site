@@ -93,6 +93,44 @@
 </div>
 </div>
 </section>
+<section aria-labelledby="viz-hg-heading" class="viz-panel" id="viz-hash-graph">
+<h2 id="viz-hg-heading" style="margin:0 0 4px;font-size:1.15rem;">Hash Table Probing &amp; Graph Shortest-Path Lab (Weeks 8–10)</h2>
+<p style="margin:0;color:var(--ink2);font-size:0.88rem;">Compare hash collision handling (Linear Probing vs. Separate Chaining) or step through BFS, DFS, and Dijkstra shortest paths across Zanzibar campus and port nodes.</p>
+<div class="viz-grid">
+<div class="viz-card">
+<strong style="font-size:0.94rem;">Hash Table Probing &amp; Chaining: h(k) = k mod m</strong>
+<div aria-label="Hash table configuration" class="viz-controls" role="group">
+<button aria-pressed="true" class="lab-copy-btn is-active" data-hmode="linear" id="ht-mode-linear" type="button">Linear Probing</button>
+<button aria-pressed="false" class="lab-copy-btn" data-hmode="chain" id="ht-mode-chain" type="button">Separate Chaining</button>
+<button aria-pressed="true" class="lab-copy-btn is-active" data-hm="7" id="ht-size-7" type="button">m = 7</button>
+<button aria-pressed="false" class="lab-copy-btn" data-hm="11" id="ht-size-11" type="button">m = 11</button>
+</div>
+<div class="viz-controls">
+<input aria-label="Integer key to insert into hash table" id="ht-key" style="width:76px;padding:4px 7px;font-family:var(--font-mono);font-size:0.8rem;" type="number" value="25"/>
+<button class="lab-copy-btn" id="ht-insert" type="button">Insert Key</button>
+<button class="lab-copy-btn" id="ht-preset" type="button">Load Preset</button>
+<button class="lab-copy-btn" id="ht-reset" type="button">Reset</button>
+</div>
+<div class="viz-svg-wrap"><svg aria-hidden="true" id="ht-svg" viewBox="0 0 340 165"></svg></div>
+<div aria-live="polite" class="qb-match-status" id="ht-status" style="display:block;white-space:normal;"></div>
+</div>
+<div class="viz-card">
+<strong style="font-size:0.94rem;">Graph Traversal &amp; Shortest Paths (Source: Bweleo)</strong>
+<div aria-label="Graph algorithm mode" class="viz-controls" role="group">
+<button aria-pressed="true" class="lab-copy-btn is-active" data-gmode="bfs" id="gr-mode-bfs" type="button">BFS</button>
+<button aria-pressed="false" class="lab-copy-btn" data-gmode="dfs" id="gr-mode-dfs" type="button">DFS</button>
+<button aria-pressed="false" class="lab-copy-btn" data-gmode="dijkstra" id="gr-mode-dijkstra" type="button">Dijkstra</button>
+</div>
+<div class="viz-controls">
+<button class="lab-copy-btn" id="gr-step" type="button">Step</button>
+<button class="lab-copy-btn" id="gr-run" type="button">Run All</button>
+<button class="lab-copy-btn" id="gr-reset" type="button">Reset</button>
+</div>
+<div class="viz-svg-wrap"><svg aria-hidden="true" id="gr-svg" viewBox="0 0 340 165"></svg></div>
+<div aria-live="polite" class="qb-match-status" id="gr-status" style="display:block;white-space:normal;"></div>
+</div>
+</div>
+</section>
 <div aria-label="Filter code modules" class="qb-controls-bar" role="search">
 <input aria-label="Search modules by topic or complexity" class="qb-search-input" id="lab-search" placeholder="Search modules by topic, algorithm, SQL, Spark, or complexity..." type="search"/>
 <button class="module-filter-clear" hidden="" id="lab-search-clear" type="button">Clear</button>
@@ -754,6 +792,337 @@ class BinaryMinHeap:
     });
   }
   renderHeap('Valid min-heap [3, 5, 8, 12, 14, 19]. Parent(i) = floor((i-1)/2).');
+
+  // --- Hash Table Probing & Separate Chaining Lab ---
+  var htMode='linear', htM=7, htKeys=[10, 22, 31], htLastProbe=[];
+  var htSvg=document.getElementById('ht-svg');
+  var htStatus=document.getElementById('ht-status');
+  var htInput=document.getElementById('ht-key');
+  function buildHashState(keys, mode, m){
+    var totalProbes=0, collisions=0, lastPath=[];
+    if(mode==='linear'){
+      var slots=new Array(m).fill(null);
+      var count=0;
+      keys.forEach(function(k, idx){
+        if(count>=m)return;
+        var home=((k%m)+m)%m, path=[];
+        for(var step=0;step<m;step++){
+          var pos=(home+step)%m;
+          path.push(pos);
+          totalProbes++;
+          if(slots[pos]===null){
+            if(step>0)collisions++;
+            slots[pos]=k;count++;break;
+          }
+        }
+        if(idx===keys.length-1)lastPath=path;
+      });
+      return {slots:slots, n:count, collisions:collisions, lastPath:lastPath};
+    }else{
+      var chains=[];
+      for(var i=0;i<m;i++)chains.push([]);
+      keys.forEach(function(k, idx){
+        var home=((k%m)+m)%m;
+        if(chains[home].length>0)collisions++;
+        chains[home].push(k);
+        if(idx===keys.length-1)lastPath=[home];
+      });
+      return {chains:chains, n:keys.length, collisions:collisions, lastPath:lastPath};
+    }
+  }
+  function renderHash(msg){
+    if(!htSvg)return;
+    var ns='http://www.w3.org/2000/svg';
+    htSvg.innerHTML='';
+    var st=buildHashState(htKeys, htMode, htM);
+    var probeSet={};
+    (htLastProbe.length?htLastProbe:st.lastPath).forEach(function(p){probeSet[p]=true;});
+    var activeSlot=st.lastPath.length?st.lastPath[st.lastPath.length-1]:-1;
+    if(htMode==='linear'){
+      var pad=10, slotW=Math.floor((340-pad*2)/htM);
+      for(var i=0;i<htM;i++){
+        var x=pad+i*slotW+2, w=slotW-4, y=42, h=44;
+        var rect=document.createElementNS(ns,'rect');
+        rect.setAttribute('x',String(x));rect.setAttribute('y',String(y));
+        rect.setAttribute('width',String(w));rect.setAttribute('height',String(h));
+        rect.setAttribute('rx','4');
+        var fill='var(--bg)', stroke='var(--border-strong)', tc='var(--ink)';
+        if(probeSet[i]){stroke='var(--accent-clove)';fill='var(--surface2)';}
+        if(i===activeSlot){stroke='var(--accent)';tc='var(--accent)';}
+        rect.setAttribute('fill',fill);rect.setAttribute('stroke',stroke);rect.setAttribute('stroke-width',probeSet[i]?'2':'1.2');
+        htSvg.appendChild(rect);
+        var idxLbl=document.createElementNS(ns,'text');
+        idxLbl.setAttribute('x',String(x+w/2));idxLbl.setAttribute('y',String(y+h+14));
+        idxLbl.setAttribute('text-anchor','middle');idxLbl.setAttribute('font-size','9');
+        idxLbl.setAttribute('font-family','monospace');idxLbl.setAttribute('fill','var(--ink3)');
+        idxLbl.textContent='['+i+']';
+        htSvg.appendChild(idxLbl);
+        var valLbl=document.createElementNS(ns,'text');
+        valLbl.setAttribute('x',String(x+w/2));valLbl.setAttribute('y',String(y+26));
+        valLbl.setAttribute('text-anchor','middle');valLbl.setAttribute('font-size','11');
+        valLbl.setAttribute('font-family','monospace');valLbl.setAttribute('font-weight','600');
+        valLbl.setAttribute('fill',st.slots[i]===null?'var(--ink3)':tc);
+        valLbl.textContent=st.slots[i]===null?'-':String(st.slots[i]);
+        htSvg.appendChild(valLbl);
+      }
+    }else{
+      var rowH=Math.floor(142/htM);
+      for(var i=0;i<htM;i++){
+        var y=12+i*rowH;
+        var isHit=!!probeSet[i];
+        var box=document.createElementNS(ns,'rect');
+        box.setAttribute('x','12');box.setAttribute('y',String(y));
+        box.setAttribute('width','30');box.setAttribute('height',String(Math.max(10,rowH-3)));
+        box.setAttribute('rx','3');
+        box.setAttribute('fill',isHit?'var(--surface2)':'var(--bg)');
+        box.setAttribute('stroke',isHit?'var(--accent)':'var(--border-strong)');
+        box.setAttribute('stroke-width',isHit?'1.8':'1');
+        htSvg.appendChild(box);
+        var il=document.createElementNS(ns,'text');
+        il.setAttribute('x','27');il.setAttribute('y',String(y+Math.min(11,rowH*0.72)));
+        il.setAttribute('text-anchor','middle');il.setAttribute('font-size','8.5');
+        il.setAttribute('font-family','monospace');il.setAttribute('fill','var(--ink2)');
+        il.textContent=String(i);
+        htSvg.appendChild(il);
+        var ch=st.chains[i];
+        ch.forEach(function(val, j){
+          var cx=54+j*44;
+          if(cx+36>334)return;
+          var line=document.createElementNS(ns,'line');
+          line.setAttribute('x1',String(cx-12));line.setAttribute('y1',String(y+Math.max(5,(rowH-3)/2)));
+          line.setAttribute('x2',String(cx));line.setAttribute('y2',String(y+Math.max(5,(rowH-3)/2)));
+          line.setAttribute('stroke','var(--border-strong)');line.setAttribute('stroke-width','1.2');
+          htSvg.appendChild(line);
+          var nd=document.createElementNS(ns,'rect');
+          nd.setAttribute('x',String(cx));nd.setAttribute('y',String(y));
+          nd.setAttribute('width','32');nd.setAttribute('height',String(Math.max(10,rowH-3)));
+          nd.setAttribute('rx','3');nd.setAttribute('fill','var(--surface)');
+          nd.setAttribute('stroke',isHit&&j===ch.length-1?'var(--accent)':'var(--border-strong)');
+          htSvg.appendChild(nd);
+          var nt=document.createElementNS(ns,'text');
+          nt.setAttribute('x',String(cx+16));nt.setAttribute('y',String(y+Math.min(11,rowH*0.72)));
+          nt.setAttribute('text-anchor','middle');nt.setAttribute('font-size','8.5');
+          nt.setAttribute('font-family','monospace');nt.setAttribute('fill','var(--ink)');
+          nt.textContent=String(val);
+          htSvg.appendChild(nt);
+        });
+      }
+    }
+    var alpha=(st.n/htM).toFixed(2);
+    if(htStatus){
+      htStatus.textContent=(msg||'Keys: ['+htKeys.join(', ')+']')+' | alpha = '+st.n+'/'+htM+' ('+alpha+') | collisions = '+st.collisions+'.';
+    }
+  }
+  function setActiveGrp(ids, activeId){
+    ids.forEach(function(id){
+      var el=document.getElementById(id);
+      if(!el)return;
+      var on=id===activeId;
+      el.classList.toggle('is-active',on);
+      el.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+  ['ht-mode-linear','ht-mode-chain'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.addEventListener('click',function(){
+      htMode=el.getAttribute('data-hmode');
+      htLastProbe=[];
+      setActiveGrp(['ht-mode-linear','ht-mode-chain'],id);
+      renderHash('Switched to '+(htMode==='linear'?'Linear Probing':'Separate Chaining')+'.');
+    });
+  });
+  ['ht-size-7','ht-size-11'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.addEventListener('click',function(){
+      htM=parseInt(el.getAttribute('data-hm')||'7',10);
+      htLastProbe=[];
+      setActiveGrp(['ht-size-7','ht-size-11'],id);
+      renderHash('Rehashed table to m = '+htM+' slots.');
+    });
+  });
+  var htIns=document.getElementById('ht-insert');
+  var htPre=document.getElementById('ht-preset');
+  var htRst=document.getElementById('ht-reset');
+  if(htIns)htIns.addEventListener('click',function(){
+    var v=parseInt(htInput?htInput.value:'0',10);
+    if(isNaN(v))return;
+    if(htMode==='linear'&&htKeys.length>=htM){
+      renderHash('Table full ('+htM+'/'+htM+'): switch to chaining or m=11 to insert '+v);
+      return;
+    }
+    htKeys.push(v);
+    var st=buildHashState(htKeys, htMode, htM);
+    htLastProbe=st.lastPath;
+    renderHash('Inserted '+v+' (home='+(((v%htM)+htM)%htM)+', visited=['+st.lastPath.join(' -> ')+'])');
+  });
+  if(htPre)htPre.addEventListener('click',function(){
+    htKeys=[10,22,31,4,15,28];
+    htLastProbe=[];
+    renderHash('Loaded preset [10, 22, 31, 4, 15, 28]');
+  });
+  if(htRst)htRst.addEventListener('click',function(){
+    htKeys=[10,22,31];
+    htLastProbe=[];
+    renderHash('Reset to [10, 22, 31]');
+  });
+  renderHash('Initial keys [10, 22, 31]');
+
+  // --- Graph BFS, DFS & Dijkstra Shortest-Path Stepper ---
+  var gNodes=[
+    {id:'Bweleo', x:56,  y:126},
+    {id:'Fumba',  x:56,  y:38},
+    {id:'Airport',x:164, y:96},
+    {id:'StoneT', x:164, y:30, lbl:'Stone Town'},
+    {id:'Kizim',  x:280, y:130, lbl:'Kizimkazi'},
+    {id:'Nungwi', x:280, y:32}
+  ];
+  var gEdges=[
+    ['Bweleo','Fumba',4],['Bweleo','Airport',2],['Bweleo','Kizim',9],
+    ['Fumba','StoneT',5],['Airport','StoneT',3],['Airport','Kizim',5],
+    ['StoneT','Nungwi',6],['Airport','Nungwi',8],['Kizim','Nungwi',7]
+  ];
+  var grMode='bfs', grStepIdx=0, grTrace=null;
+  var grSvg=document.getElementById('gr-svg');
+  var grStatus=document.getElementById('gr-status');
+  function adjMap(){
+    var adj={};
+    gNodes.forEach(function(n){adj[n.id]=[];});
+    gEdges.forEach(function(e){
+      adj[e[0]].push({to:e[1],w:e[2]});
+      adj[e[1]].push({to:e[0],w:e[2]});
+    });
+    Object.keys(adj).forEach(function(k){adj[k].sort(function(a,b){return a.to.localeCompare(b.to);});});
+    return adj;
+  }
+  function computeGraphTrace(mode){
+    var adj=adjMap(), frames=[];
+    var dist={}, parent={}, visited={}, order=[];
+    gNodes.forEach(function(n){dist[n.id]=(n.id==='Bweleo'?0:Infinity);parent[n.id]=null;});
+    if(mode==='bfs'){
+      var q=['Bweleo'], seen={Bweleo:true};
+      frames.push({cur:null,frontier:q.slice(),order:[],dist:Object.assign({},dist),parent:Object.assign({},parent),note:'Init BFS queue: [Bweleo].'});
+      while(q.length){
+        var u=q.shift();
+        visited[u]=true;order.push(u);
+        adj[u].forEach(function(nb){
+          if(!seen[nb.to]){seen[nb.to]=true;dist[nb.to]=dist[u]+1;parent[nb.to]=u;q.push(nb.to);}
+        });
+        frames.push({cur:u,frontier:q.slice(),order:order.slice(),dist:Object.assign({},dist),parent:Object.assign({},parent),note:'Pop '+u+' -> visited=['+order.join('->')+'], queue=['+q.join(', ')+']'});
+      }
+    }else if(mode==='dfs'){
+      var st=['Bweleo'];
+      frames.push({cur:null,frontier:st.slice(),order:[],dist:Object.assign({},dist),parent:Object.assign({},parent),note:'Init DFS stack: [Bweleo].'});
+      while(st.length){
+        var u=st.pop();
+        if(visited[u])continue;
+        visited[u]=true;order.push(u);
+        var nbs=adj[u].slice().reverse();
+        nbs.forEach(function(nb){
+          if(!visited[nb.to]){
+            if(dist[nb.to]===Infinity){dist[nb.to]=dist[u]+1;parent[nb.to]=u;}
+            st.push(nb.to);
+          }
+        });
+        frames.push({cur:u,frontier:st.slice(),order:order.slice(),dist:Object.assign({},dist),parent:Object.assign({},parent),note:'Visit '+u+' -> visited=['+order.join('->')+'], stack=['+st.join(', ')+']'});
+      }
+    }else{
+      var pq=[['Bweleo',0]];
+      frames.push({cur:null,frontier:['Bweleo(0)'],order:[],dist:Object.assign({},dist),parent:Object.assign({},parent),note:'Init Dijkstra min-heap: [Bweleo(0)].'});
+      while(pq.length){
+        pq.sort(function(a,b){return a[1]-b[1];});
+        var top=pq.shift(), u=top[0], d=top[1];
+        if(visited[u])continue;
+        visited[u]=true;order.push(u);
+        adj[u].forEach(function(nb){
+          if(!visited[nb.to] && d+nb.w<dist[nb.to]){
+            dist[nb.to]=d+nb.w;parent[nb.to]=u;pq.push([nb.to,dist[nb.to]]);
+          }
+        });
+        var pqStr=pq.map(function(x){return x[0]+'('+x[1]+')';});
+        frames.push({cur:u,frontier:pqStr,order:order.slice(),dist:Object.assign({},dist),parent:Object.assign({},parent),note:'Settle '+u+' (d='+d+') -> frontier=['+pqStr.join(', ')+']'});
+      }
+    }
+    return frames;
+  }
+  function renderGraph(){
+    if(!grSvg)return;
+    if(!grTrace)grTrace=computeGraphTrace(grMode);
+    var fr=grTrace[Math.min(grStepIdx,grTrace.length-1)];
+    var ns='http://www.w3.org/2000/svg';
+    grSvg.innerHTML='';
+    var nById={};gNodes.forEach(function(n){nById[n.id]=n;});
+    var visSet={};fr.order.forEach(function(id){visSet[id]=true;});
+    gEdges.forEach(function(e){
+      var a=nById[e[0]], b=nById[e[1]];
+      var inTree=(fr.parent[e[0]]===e[1]||fr.parent[e[1]]===e[0]);
+      var ln=document.createElementNS(ns,'line');
+      ln.setAttribute('x1',String(a.x));ln.setAttribute('y1',String(a.y));
+      ln.setAttribute('x2',String(b.x));ln.setAttribute('y2',String(b.y));
+      ln.setAttribute('stroke',inTree?'var(--accent)':'var(--border-strong)');
+      ln.setAttribute('stroke-width',inTree?'2.4':'1.2');
+      grSvg.appendChild(ln);
+      var mx=(a.x+b.x)/2, my=(a.y+b.y)/2-4;
+      var wt=document.createElementNS(ns,'text');
+      wt.setAttribute('x',String(mx));wt.setAttribute('y',String(my));
+      wt.setAttribute('text-anchor','middle');wt.setAttribute('font-size','8.5');
+      wt.setAttribute('font-family','monospace');wt.setAttribute('fill','var(--ink3)');
+      wt.textContent=String(e[2]);
+      grSvg.appendChild(wt);
+    });
+    gNodes.forEach(function(n){
+      var isCur=(fr.cur===n.id), isVis=!!visSet[n.id];
+      var circ=document.createElementNS(ns,'circle');
+      circ.setAttribute('cx',String(n.x));circ.setAttribute('cy',String(n.y));circ.setAttribute('r','15');
+      circ.setAttribute('fill',isCur?'var(--accent)':(isVis?'var(--surface2)':'var(--bg)'));
+      circ.setAttribute('stroke',isCur?'var(--accent-clove)':(isVis?'var(--accent)':'var(--border-strong)'));
+      circ.setAttribute('stroke-width',(isCur||isVis)?'2':'1.4');
+      grSvg.appendChild(circ);
+      var dStr=fr.dist[n.id]===Infinity?'inf':String(fr.dist[n.id]);
+      var dt=document.createElementNS(ns,'text');
+      dt.setAttribute('x',String(n.x));dt.setAttribute('y',String(n.y+3.5));
+      dt.setAttribute('text-anchor','middle');dt.setAttribute('font-size','9');
+      dt.setAttribute('font-family','monospace');dt.setAttribute('font-weight','700');
+      dt.setAttribute('fill',isCur?'var(--bg)':'var(--ink)');
+      dt.textContent=dStr;
+      grSvg.appendChild(dt);
+      var nl=document.createElementNS(ns,'text');
+      nl.setAttribute('x',String(n.x));nl.setAttribute('y',String(n.y+(n.y<45?-19:25)));
+      nl.setAttribute('text-anchor','middle');nl.setAttribute('font-size','8.5');
+      nl.setAttribute('font-family','monospace');nl.setAttribute('fill','var(--ink2)');
+      nl.textContent=n.lbl||n.id;
+      grSvg.appendChild(nl);
+    });
+    if(grStatus){
+      grStatus.textContent='Step '+grStepIdx+'/'+(grTrace.length-1)+' ('+grMode.toUpperCase()+'): '+fr.note;
+    }
+  }
+  ['gr-mode-bfs','gr-mode-dfs','gr-mode-dijkstra'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.addEventListener('click',function(){
+      grMode=el.getAttribute('data-gmode');
+      grStepIdx=0;grTrace=computeGraphTrace(grMode);
+      setActiveGrp(['gr-mode-bfs','gr-mode-dfs','gr-mode-dijkstra'],id);
+      renderGraph();
+    });
+  });
+  var grStepBtn=document.getElementById('gr-step');
+  var grRunBtn=document.getElementById('gr-run');
+  var grRstBtn=document.getElementById('gr-reset');
+  if(grStepBtn)grStepBtn.addEventListener('click',function(){
+    if(!grTrace)grTrace=computeGraphTrace(grMode);
+    if(grStepIdx<grTrace.length-1)grStepIdx++;
+    renderGraph();
+  });
+  if(grRunBtn)grRunBtn.addEventListener('click',function(){
+    if(!grTrace)grTrace=computeGraphTrace(grMode);
+    grStepIdx=grTrace.length-1;
+    renderGraph();
+  });
+  if(grRstBtn)grRstBtn.addEventListener('click',function(){
+    grStepIdx=0;grTrace=computeGraphTrace(grMode);
+    renderGraph();
+  });
+  renderGraph();
 })();
 </script>
 </body>
