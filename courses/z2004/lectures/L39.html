@@ -134,8 +134,8 @@ Selectivity = 1/500 = 0.002  → estimated output = 100,000 × 0.002 = 200 rows
 <thead><tr><th>Access Method</th><th>I/O Cost</th><th>When Chosen</th></tr></thead>
 <tbody>
 <tr><td>Heap scan (no index)</td><td>B</td><td>No index, or predicate selects &gt;10% of tuples</td></tr>
-<tr><td>Clustered B+ tree index</td><td>log_d(B) + pages_in_range</td><td>Equality or range on the clustered key</td></tr>
-<tr><td>Unclustered B+ tree index</td><td>log_d(B) + matches</td><td>Equality on secondary key; high selectivity only</td></tr>
+<tr><td>Clustered B+ tree index</td><td>log<sub>d</sub>(B) + pages_in_range</td><td>Equality or range on the clustered key</td></tr>
+<tr><td>Unclustered B+ tree index</td><td>log<sub>d</sub>(B) + matches</td><td>Equality on secondary key; high selectivity only</td></tr>
 <tr><td>Hash index</td><td>~1–2 pages</td><td>Equality only; hash index exists on column</td></tr>
 </tbody>
 </table></div>

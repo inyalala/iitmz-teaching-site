@@ -54,7 +54,7 @@
 <p class="lede">Searchable browser preview of all 17 weekly Z5007 Python reference modules and the Course Project benchmark starter, paired with Big-O complexity summaries, Colab links, and LaTeX cheat sheets.</p>
 <nav aria-label="Companion course resources" class="mat-pills" style="margin:0 0 18px;">
 <a class="mat-pill" href="../index.html">Course Hub</a>
-<a class="mat-pill mat-pill-lab" href="../question-bank/index.html">Question Bank (15 Worked Qs)</a>
+<a class="mat-pill mat-pill-lab" href="../question-bank/index.html">Question Bank (75 Worked Qs)</a>
 <a class="mat-pill mat-pill-notes" href="../resources/Z5007_Algorithms_Master_Cheatsheet.pdf">Master Cheat Sheet (PDF)</a>
 <a class="mat-pill mat-pill-notes" href="../resources/Z5007_EndSem_Mock_Exam_and_Solutions.pdf">End-Sem Mock Exam (PDF)</a>
 <a class="mat-pill" href="../tests/test_z5007_all.py">Unittest Suite (.py)</a>
@@ -64,12 +64,12 @@
 <p style="margin:0;color:var(--ink2);font-size:0.88rem;">Evaluate divide-and-conquer recurrences via the Master Theorem or trace 0-indexed Binary Min-Heap swaps live in browser.</p>
 <div class="viz-grid">
 <div class="viz-card">
-<strong style="font-size:0.94rem;">Master Theorem: T(n) = a T(n/b) + n^d</strong>
+<strong style="font-size:0.94rem;">Master Theorem: T(n) = a T(n/b) + n<sup>d</sup></strong>
 <div aria-label="Master Theorem presets" class="viz-controls" role="group">
 <button aria-pressed="false" class="lab-copy-btn viz-preset" data-a="1" data-b="2" data-d="0" type="button">Binary Search (1, 2, 0)</button>
 <button aria-pressed="true" class="lab-copy-btn viz-preset is-active" data-a="2" data-b="2" data-d="1" type="button">Merge Sort (2, 2, 1)</button>
 <button aria-pressed="false" class="lab-copy-btn viz-preset" data-a="7" data-b="2" data-d="2" type="button">Strassen (7, 2, 2)</button>
-<button aria-pressed="false" class="lab-copy-btn viz-preset" data-a="4" data-b="2" data-d="3" type="button">n^3 Combine (4, 2, 3)</button>
+<button aria-pressed="false" class="lab-copy-btn viz-preset" data-a="4" data-b="2" data-d="3" type="button">n<sup>3</sup> Combine (4, 2, 3)</button>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--font-mono);font-size:0.78rem;">
 <label>a <input id="mt-a" min="1" step="1" style="width:52px;padding:3px 5px;" type="number" value="2"/></label>
@@ -148,7 +148,7 @@
 </div>
 <div class="lab-explorer-grid">
 <article class="lab-explorer-card" data-topic="asymptotics" data-search="week 01 asymptotic complexity &amp; log-log benchmarking o(1), o(log n), o(n), o(n log n), o(n^2) reference python implementation and self-checks for z5007 week 1.">
-<div class="lab-explorer-head"><span class="lab-explorer-meta">Week 01</span><span class="lab-explorer-meta">O(1), O(log n), O(n), O(n log n), O(n^2)</span></div>
+<div class="lab-explorer-head"><span class="lab-explorer-meta">Week 01</span><span class="lab-explorer-meta">O(1), O(log n), O(n), O(n log n), O(n<sup>2</sup>)</span></div>
 <h2 style="margin:0 0 6px;font-size:1.12rem;">Asymptotic Complexity & Log-Log Benchmarking</h2>
 <p style="margin:0 0 8px;color:var(--ink2);font-size:0.92rem;">Reference Python implementation and self-checks for Z5007 Week 1.</p>
 <div class="lab-code-bar"><span>Python Preview</span><button class="lab-copy-btn" type="button">Copy Snippet</button></div>
@@ -162,10 +162,10 @@ def constant_lookup(arr: list[int], index: int) -&gt; tuple[int, int]:
     &quot;&quot;&quot;Return (arr[index], step_count) in O(1) time.&quot;&quot;&quot;
     if not 0 &lt;= index &lt; len(arr):
         raise IndexError(&quot;index out of range&quot;)</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-01/code/w01_complexity_benchmark.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-01/labs/W01_Empirical_Complexity_BigO.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-01/labs/W01_Empirical_Complexity_BigO.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-01/notes/W01_Asymptotic_Analysis_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-01/code/w01_complexity_benchmark.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-01/labs/W01_Empirical_Complexity_BigO.ipynb" download="W01_Empirical_Complexity_BigO.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-01/labs/W01_Empirical_Complexity_BigO.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-01/notes/W01_Asymptotic_Analysis_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="asymptotics" data-search="week 02 arrays, binary search &amp; simple sorts o(log n) search · o(n^2) bubble/selection reference python implementation and self-checks for z5007 week 2.">
-<div class="lab-explorer-head"><span class="lab-explorer-meta">Week 02</span><span class="lab-explorer-meta">O(log n) search · O(n^2) Bubble/Selection</span></div>
+<div class="lab-explorer-head"><span class="lab-explorer-meta">Week 02</span><span class="lab-explorer-meta">O(log n) search · O(n<sup>2</sup>) Bubble/Selection</span></div>
 <h2 style="margin:0 0 6px;font-size:1.12rem;">Arrays, Binary Search & Simple Sorts</h2>
 <p style="margin:0 0 8px;color:var(--ink2);font-size:0.92rem;">Reference Python implementation and self-checks for Z5007 Week 2.</p>
 <div class="lab-code-bar"><span>Python Preview</span><button class="lab-copy-btn" type="button">Copy Snippet</button></div>
@@ -179,7 +179,7 @@ class StaticArray:
     def __init__(self, capacity: int) -&gt; None:
         if capacity &lt;= 0:
             raise ValueError(&quot;capacity must be positive&quot;)</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-02/code/w02_arrays_binary_search_sorts.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-02/labs/W02_Reference_Arrays_Sorts.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-02/labs/W02_Reference_Arrays_Sorts.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-lab" href="../week-02/labs/W02_Thu_Oct15_Lab1_Arrays.ipynb">Student Starter (.ipynb)</a> <a class="mat-pill mat-pill-notes" href="../week-02/notes/W02_Arrays_Binary_Search_Sorts_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-02/code/w02_arrays_binary_search_sorts.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-02/labs/W02_Reference_Arrays_Sorts.ipynb" download="W02_Reference_Arrays_Sorts.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-02/labs/W02_Reference_Arrays_Sorts.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-lab" href="../week-02/labs/W02_Thu_Oct15_Lab1_Arrays.ipynb" download="W02_Thu_Oct15_Lab1_Arrays.ipynb">Student Starter (.ipynb)</a> <a class="mat-pill mat-pill-notes" href="../week-02/notes/W02_Arrays_Binary_Search_Sorts_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="asymptotics" data-search="week 03 insertion sort &amp; stacks (lifo) o(n + i) adaptive sort · o(1) push/pop reference python implementation and self-checks for z5007 week 3.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 03</span><span class="lab-explorer-meta">O(n + I) adaptive sort · O(1) push/pop</span></div>
@@ -196,7 +196,7 @@ def insertion_sort(arr: list[Any]) -&gt; tuple[int, int]:
         key = arr[i]
         j = i - 1
         while j &gt;= 0:</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-03/code/w03_insertion_sort_stacks.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-03/labs/W03_Reference_Sorts_Stacks.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-03/labs/W03_Reference_Sorts_Stacks.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-lab" href="../week-03/labs/W03_Thu_Oct22_Lab2_Sorts_Stacks.ipynb">Student Starter (.ipynb)</a> <a class="mat-pill mat-pill-notes" href="../week-03/notes/W03_Insertion_Sort_and_Stacks_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-03/code/w03_insertion_sort_stacks.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-03/labs/W03_Reference_Sorts_Stacks.ipynb" download="W03_Reference_Sorts_Stacks.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-03/labs/W03_Reference_Sorts_Stacks.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-lab" href="../week-03/labs/W03_Thu_Oct22_Lab2_Sorts_Stacks.ipynb" download="W03_Thu_Oct22_Lab2_Sorts_Stacks.ipynb">Student Starter (.ipynb)</a> <a class="mat-pill mat-pill-notes" href="../week-03/notes/W03_Insertion_Sort_and_Stacks_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="asymptotics" data-search="week 04 circular queues, linked lists &amp; lru cache o(1) deque &amp; lru get/put via dict + dll reference python implementation and self-checks for z5007 week 4.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 04</span><span class="lab-explorer-meta">O(1) deque & LRU get/put via dict + DLL</span></div>
@@ -213,7 +213,7 @@ class CircularArrayQueue:
         self._data: list[Any] = [None] * capacity
         self._front = 0
         self._size = 0</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-04/code/w04_queues_linked_lists_lru.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-04/labs/W04_Reference_Queues_Linked_Lists.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-04/labs/W04_Reference_Queues_Linked_Lists.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-lab" href="../week-04/labs/W04_Thu_Oct29_Lab3_Queues_Linked_Lists.ipynb">Student Starter (.ipynb)</a> <a class="mat-pill mat-pill-notes" href="../week-04/notes/W04_Queues_Linked_Lists_LRU_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-04/code/w04_queues_linked_lists_lru.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-04/labs/W04_Reference_Queues_Linked_Lists.ipynb" download="W04_Reference_Queues_Linked_Lists.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-04/labs/W04_Reference_Queues_Linked_Lists.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-lab" href="../week-04/labs/W04_Thu_Oct29_Lab3_Queues_Linked_Lists.ipynb" download="W04_Thu_Oct29_Lab3_Queues_Linked_Lists.ipynb">Student Starter (.ipynb)</a> <a class="mat-pill mat-pill-notes" href="../week-04/notes/W04_Queues_Linked_Lists_LRU_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="asymptotics" data-search="week 05 recursion, merge sort &amp; randomized quicksort o(n log n) divide &amp; conquer · o(n) quickselect reference python implementation and self-checks for z5007 week 5.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 05</span><span class="lab-explorer-meta">O(n log n) Divide & Conquer · O(n) Quickselect</span></div>
@@ -230,7 +230,7 @@ def merge_sort_and_count(arr: list[int]) -&gt; tuple[list[int], int]:
     mid = len(arr) // 2
     left, inv_l = merge_sort_and_count(arr[:mid])
     right, inv_r = merge_sort_and_count(arr[mid:])</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-05/code/w05_recursion_mergesort_quicksort.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-05/labs/W05_Reference_Recursion_Sorting.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-05/labs/W05_Reference_Recursion_Sorting.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-lab" href="../week-05/labs/W05_Thu_Nov05_Lab4_Recursion_Sorting.ipynb">Student Starter (.ipynb)</a> <a class="mat-pill mat-pill-notes" href="../week-05/notes/W05_Recursion_Sorting_Recurrences_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-05/code/w05_recursion_mergesort_quicksort.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-05/labs/W05_Reference_Recursion_Sorting.ipynb" download="W05_Reference_Recursion_Sorting.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-05/labs/W05_Reference_Recursion_Sorting.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-lab" href="../week-05/labs/W05_Thu_Nov05_Lab4_Recursion_Sorting.ipynb" download="W05_Thu_Nov05_Lab4_Recursion_Sorting.ipynb">Student Starter (.ipynb)</a> <a class="mat-pill mat-pill-notes" href="../week-05/notes/W05_Recursion_Sorting_Recurrences_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="trees" data-search="week 06 binary trees, traversals &amp; bst operations o(h) insert/search/delete · pre/in/post/bfs reference python implementation and self-checks for z5007 week 6.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 06</span><span class="lab-explorer-meta">O(h) insert/search/delete · Pre/In/Post/BFS</span></div>
@@ -247,7 +247,7 @@ class TreeNode:
 
     def __init__(self, key: Any, left: Optional[TreeNode] = None, right: Optional[TreeNode] = None) -&gt; None:
         self.key = key</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-06/code/w06_binary_trees_bst.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-06/labs/W06_Binary_Trees_Traversals_BST.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-06/labs/W06_Binary_Trees_Traversals_BST.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-06/notes/W06_Binary_Trees_and_BST_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-06/code/w06_binary_trees_bst.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-06/labs/W06_Binary_Trees_Traversals_BST.ipynb" download="W06_Binary_Trees_Traversals_BST.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-06/labs/W06_Binary_Trees_Traversals_BST.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-06/notes/W06_Binary_Trees_and_BST_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="trees" data-search="week 07 self-balancing avl trees (ll, rr, lr, rl) o(log n) worst-case height &lt; 1.44 log2(n+2) reference python implementation and self-checks for z5007 week 7.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 07</span><span class="lab-explorer-meta">O(log n) worst-case height < 1.44 log2(n+2)</span></div>
@@ -264,7 +264,7 @@ class AVLNode:
 
     def __init__(self, key: Any) -&gt; None:
         self.key = key</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-07/code/w07_avl_trees.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-07/labs/W07_Self_Balancing_AVL_Trees.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-07/labs/W07_Self_Balancing_AVL_Trees.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-lab" href="../week-07/labs/W07_Thu_Nov19_Lab5_Sorting_Trees_BST.ipynb">Student Starter (.ipynb)</a> <a class="mat-pill mat-pill-notes" href="../week-07/notes/W07_Linear_Sorts_and_AVL_Prep_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-07/code/w07_avl_trees.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-07/labs/W07_Self_Balancing_AVL_Trees.ipynb" download="W07_Self_Balancing_AVL_Trees.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-07/labs/W07_Self_Balancing_AVL_Trees.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-lab" href="../week-07/labs/W07_Thu_Nov19_Lab5_Sorting_Trees_BST.ipynb" download="W07_Thu_Nov19_Lab5_Sorting_Trees_BST.ipynb">Student Starter (.ipynb)</a> <a class="mat-pill mat-pill-notes" href="../week-07/notes/W07_Linear_Sorts_and_AVL_Prep_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="trees" data-search="week 08 binary max-heaps &amp; hash tables o(n) floyd heapify · chaining vs linear probing reference python implementation and self-checks for z5007 week 8.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 08</span><span class="lab-explorer-meta">O(n) Floyd heapify · Chaining vs Linear Probing</span></div>
@@ -281,7 +281,7 @@ class MaxHeap:
     def __init__(self, items: Optional[list[Any]] = None) -&gt; None:
         self._a: list[Any] = list(items) if items else []
         if len(self._a) &gt; 1:</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-08/code/w08_heaps_hash_tables.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-08/labs/W08_Heaps_PriorityQueues_HashTables.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-08/labs/W08_Heaps_PriorityQueues_HashTables.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-08/notes/W08_Trees_AVL_Heaps_Hash_Tables_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-08/code/w08_heaps_hash_tables.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-08/labs/W08_Heaps_PriorityQueues_HashTables.ipynb" download="W08_Heaps_PriorityQueues_HashTables.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-08/labs/W08_Heaps_PriorityQueues_HashTables.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-08/notes/W08_Trees_AVL_Heaps_Hash_Tables_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="graphs" data-search="week 09 graph traversals: bfs, dfs &amp; topological sort o(v + e) shortest hops, timestamps &amp; kahn dag reference python implementation and self-checks for z5007 week 9.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 09</span><span class="lab-explorer-meta">O(V + E) shortest hops, timestamps & Kahn DAG</span></div>
@@ -298,7 +298,7 @@ class Graph:
     def __init__(self, directed: bool = False) -&gt; None:
         self.directed = directed
         self.adj: dict[Hashable, list[Hashable]] = {}</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-09/code/w09_graphs_traversals_topo.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-09/labs/W09_Graph_Representations_BFS_DFS.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-09/labs/W09_Graph_Representations_BFS_DFS.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-09/notes/W09_Graph_Traversals_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-09/code/w09_graphs_traversals_topo.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-09/labs/W09_Graph_Representations_BFS_DFS.ipynb" download="W09_Graph_Representations_BFS_DFS.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-09/labs/W09_Graph_Representations_BFS_DFS.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-09/notes/W09_Graph_Traversals_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="graphs" data-search="week 10 single-source shortest paths dijkstra o((v+e) log v) · bellman-ford o(ve) reference python implementation and self-checks for z5007 week 10.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 10</span><span class="lab-explorer-meta">Dijkstra O((V+E) log V) · Bellman-Ford O(VE)</span></div>
@@ -315,7 +315,7 @@ WeightedAdj = dict[Hashable, list[tuple[Hashable, float]]]
 
 def dijkstra(adj: WeightedAdj, source: Hashable) -&gt; tuple[dict[Hashable, float], dict[Hashable, Hashable | None]]:
     &quot;&quot;&quot;Compute single-source shortest paths for non-negative edge weights in O((V + E) log V).&quot;&quot;&quot;</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-10/code/w10_shortest_paths.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-10/labs/W10_Shortest_Paths_Dijkstra_BellmanFord.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-10/labs/W10_Shortest_Paths_Dijkstra_BellmanFord.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-10/notes/W10_Shortest_Paths_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-10/code/w10_shortest_paths.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-10/labs/W10_Shortest_Paths_Dijkstra_BellmanFord.ipynb" download="W10_Shortest_Paths_Dijkstra_BellmanFord.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-10/labs/W10_Shortest_Paths_Dijkstra_BellmanFord.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-10/notes/W10_Shortest_Paths_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="graphs" data-search="week 11 greedy exchange &amp; minimum spanning trees kruskal &amp; prim o(e log v) · interval scheduling reference python implementation and self-checks for z5007 week 11.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 11</span><span class="lab-explorer-meta">Kruskal & Prim O(E log V) · Interval Scheduling</span></div>
@@ -332,7 +332,7 @@ class DisjointSet:
 
     def __init__(self, items: list[Hashable]) -&gt; None:
         self.parent: dict[Hashable, Hashable] = {x: x for x in items}</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-11/code/w11_greedy_mst.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-11/labs/W11_Greedy_and_MST_Kruskal_Prim.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-11/labs/W11_Greedy_and_MST_Kruskal_Prim.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-11/notes/W11_Greedy_and_MST_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-11/code/w11_greedy_mst.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-11/labs/W11_Greedy_and_MST_Kruskal_Prim.ipynb" download="W11_Greedy_and_MST_Kruskal_Prim.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-11/labs/W11_Greedy_and_MST_Kruskal_Prim.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-11/notes/W11_Greedy_and_MST_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="dp" data-search="week 12 dynamic programming foundations 0/1 knapsack o(nw) · lcs &amp; edit distance o(mn) reference python implementation and self-checks for z5007 week 12.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 12</span><span class="lab-explorer-meta">0/1 Knapsack O(nW) · LCS & Edit Distance O(mn)</span></div>
@@ -349,10 +349,10 @@ def fib_memo(n: int) -&gt; int:
     def _f(k: int) -&gt; int:
         if k not in memo:
             memo[k] = _f(k - 1) + _f(k - 2)</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-12/code/w12_dynamic_programming.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-12/labs/W12_Dynamic_Programming.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-12/labs/W12_Dynamic_Programming.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-12/notes/W12_Dynamic_Programming_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-12/code/w12_dynamic_programming.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-12/labs/W12_Dynamic_Programming.ipynb" download="W12_Dynamic_Programming.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-12/labs/W12_Dynamic_Programming.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-12/notes/W12_Dynamic_Programming_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="dp" data-search="week 13 advanced dynamic programming matrix chain o(n^3) · lis o(n log n) · held-karp reference python implementation and self-checks for z5007 week 13.">
-<div class="lab-explorer-head"><span class="lab-explorer-meta">Week 13</span><span class="lab-explorer-meta">Matrix Chain O(n^3) · LIS O(n log n) · Held-Karp</span></div>
+<div class="lab-explorer-head"><span class="lab-explorer-meta">Week 13</span><span class="lab-explorer-meta">Matrix Chain O(n<sup>3</sup>) · LIS O(n log n) · Held-Karp</span></div>
 <h2 style="margin:0 0 6px;font-size:1.12rem;">Advanced Dynamic Programming</h2>
 <p style="margin:0 0 8px;color:var(--ink2);font-size:0.92rem;">Reference Python implementation and self-checks for Z5007 Week 13.</p>
 <div class="lab-code-bar"><span>Python Preview</span><button class="lab-copy-btn" type="button">Copy Snippet</button></div>
@@ -366,7 +366,7 @@ def matrix_chain_order(dims: list[int]) -&gt; tuple[int, str]:
     dp = [[0] * n for _ in range(n)]
     split = [[0] * n for _ in range(n)]
     for length in range(2, n + 1):</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-13/code/w13_advanced_dp.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-13/labs/W13_Advanced_Dynamic_Programming.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-13/labs/W13_Advanced_Dynamic_Programming.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-13/notes/W13_Advanced_Dynamic_Programming_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-13/code/w13_advanced_dp.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-13/labs/W13_Advanced_Dynamic_Programming.ipynb" download="W13_Advanced_Dynamic_Programming.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-13/labs/W13_Advanced_Dynamic_Programming.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-13/notes/W13_Advanced_Dynamic_Programming_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="dp" data-search="week 14 string matching (kmp, rabin-karp) &amp; tries kmp o(n + m) · trie o(l) prefix lookup reference python implementation and self-checks for z5007 week 14.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 14</span><span class="lab-explorer-meta">KMP O(n + m) · Trie O(L) prefix lookup</span></div>
@@ -383,7 +383,7 @@ class PrefixTrie:
     &quot;&quot;&quot;Prefix tree supporting O(L) insert, exact search, and prefix autocomplete.&quot;&quot;&quot;
 
     def __init__(self) -&gt; None:</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-14/code/w14_string_matching_tries.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-14/labs/W14_String_Matching_and_Tries.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-14/labs/W14_String_Matching_and_Tries.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-14/notes/W14_String_Matching_and_Tries_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-14/code/w14_string_matching_tries.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-14/labs/W14_String_Matching_and_Tries.ipynb" download="W14_String_Matching_and_Tries.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-14/labs/W14_String_Matching_and_Tries.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-14/notes/W14_String_Matching_and_Tries_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="graphs" data-search="week 15 disjoint set union &amp; amortized potential union by rank + path compression o(alpha(n)) reference python implementation and self-checks for z5007 week 15.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 15</span><span class="lab-explorer-meta">Union by rank + path compression O(alpha(n))</span></div>
@@ -400,7 +400,7 @@ class PrefixTrie:
         self.parent_hops = 0
 
     def find(self, x: int) -&gt; int:</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-15/code/w15_union_find_amortized.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-15/labs/W15_Union_Find_Amortized_Review.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-15/labs/W15_Union_Find_Amortized_Review.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-15/notes/W15_Union_Find_Amortized_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-15/code/w15_union_find_amortized.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-15/labs/W15_Union_Find_Amortized_Review.ipynb" download="W15_Union_Find_Amortized_Review.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-15/labs/W15_Union_Find_Amortized_Review.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-15/notes/W15_Union_Find_Amortized_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="dp" data-search="week 16 np-completeness, reductions &amp; 2-approx 3-sat -&gt; independent set · vertex cover 2-approx reference python implementation and self-checks for z5007 week 16.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 16</span><span class="lab-explorer-meta">3-SAT -> Independent Set · Vertex Cover 2-Approx</span></div>
@@ -417,7 +417,7 @@ def eval_cnf(clauses: list[tuple[int, ...]], assignment: dict[int, bool]) -&gt; 
             return False
     return True
 </pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-16/code/w16_np_completeness_approx.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-16/labs/W16_NP_Completeness_Reductions.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-16/labs/W16_NP_Completeness_Reductions.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-16/notes/W16_NP_Completeness_Reductions_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-16/code/w16_np_completeness_approx.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-16/labs/W16_NP_Completeness_Reductions.ipynb" download="W16_NP_Completeness_Reductions.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-16/labs/W16_NP_Completeness_Reductions.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-16/notes/W16_NP_Completeness_Reductions_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="project" data-search="week 17 capstone synthesis &amp; zanzibar dispatch pipeline monte carlo, prefix sum, heap+dijkstra pipeline reference python implementation and self-checks for z5007 week 17.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Week 17</span><span class="lab-explorer-meta">Monte Carlo, Prefix Sum, Heap+Dijkstra Pipeline</span></div>
@@ -434,10 +434,10 @@ def monte_carlo_pi(samples: int, seed: int = 5007) -&gt; float:
     rng = random.Random(seed)
     inside = 0
     for _ in range(samples):</pre>
-<div class="mat-pills"><a class="mat-pill" href="../week-17/code/w17_capstone_synthesis.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-17/labs/W17_Final_Capstone_Synthesis.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-17/labs/W17_Final_Capstone_Synthesis.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-17/notes/W17_Capstone_Exam_Synthesis_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../week-17/code/w17_capstone_synthesis.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../week-17/labs/W17_Final_Capstone_Synthesis.ipynb" download="W17_Final_Capstone_Synthesis.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/week-17/labs/W17_Final_Capstone_Synthesis.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../week-17/notes/W17_Capstone_Exam_Synthesis_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="project" data-search="course project from-scratch project benchmark starter (a* heap &amp; inverted index) binaryminheap o(e log v) vs o(v^2) · top-k inverted index starter benchmark suite aligned with z5007 project guidelines and grading rubric (600-node routing + 1,000-item top-k catalog).">
-<div class="lab-explorer-head"><span class="lab-explorer-meta">Course Project</span><span class="lab-explorer-meta">BinaryMinHeap O(E log V) vs O(V^2) · Top-K Inverted Index</span></div>
+<div class="lab-explorer-head"><span class="lab-explorer-meta">Course Project</span><span class="lab-explorer-meta">BinaryMinHeap O(E log V) vs O(V<sup>2</sup>) · Top-K Inverted Index</span></div>
 <h2 style="margin:0 0 6px;font-size:1.12rem;">From-Scratch Project Benchmark Starter (A* Heap & Inverted Index)</h2>
 <p style="margin:0 0 8px;color:var(--ink2);font-size:0.92rem;">Starter benchmark suite aligned with Z5007 Project Guidelines and Grading Rubric (600-node routing + 1,000-item Top-K catalog).</p>
 <div class="lab-code-bar"><span>Python Preview</span><button class="lab-copy-btn" type="button">Copy Snippet</button></div>
@@ -451,7 +451,7 @@ class BinaryMinHeap:
 
     def __init__(self) -&gt; None:
         self._data: list[tuple[float, object]] = []</pre>
-<div class="mat-pills"><a class="mat-pill" href="../project/p01_project_benchmark_starter.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../project/P01_Project_Benchmark_Starter.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/project/P01_Project_Benchmark_Starter.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../resources/Z5007_Project_Guidelines.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../project/p01_project_benchmark_starter.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="../project/P01_Project_Benchmark_Starter.ipynb" download="P01_Project_Benchmark_Starter.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z5007/project/P01_Project_Benchmark_Starter.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../resources/Z5007_Project_Guidelines.pdf">Summary PDF</a></div>
 </article>
 </div>
 
@@ -642,18 +642,18 @@ class BinaryMinHeap:
     var caseStr, bound, caseNum;
     if(d < crit - eps){
       caseNum=1;
-      caseStr='Case 1 (leaf work dominates: d < log_b(a))';
-      bound='Theta(n^'+crit.toFixed(3)+')';
+      caseStr='Case 1 (leaf work dominates: d &lt; log<sub>b</sub>(a))';
+      bound='&Theta;(n<sup>'+crit.toFixed(3)+'</sup>)';
     }else if(Math.abs(d - crit) <= eps){
       caseNum=2;
-      caseStr='Case 2 (balanced across tree levels: d = log_b(a))';
-      bound=(d===0)?'Theta(log n)':(d===1?'Theta(n log n)':'Theta(n^'+d+' log n)');
+      caseStr='Case 2 (balanced across tree levels: d = log<sub>b</sub>(a))';
+      bound=(d===0)?'&Theta;(log n)':(d===1?'&Theta;(n log n)':'&Theta;(n<sup>'+d+'</sup> log n)');
     }else{
       caseNum=3;
-      caseStr='Case 3 (root combine dominates: d > log_b(a))';
-      bound=(d===0)?'Theta(1)':(d===1?'Theta(n)':'Theta(n^'+d+')');
+      caseStr='Case 3 (root combine dominates: d &gt; log<sub>b</sub>(a))';
+      bound=(d===0)?'&Theta;(1)':(d===1?'&Theta;(n)':'&Theta;(n<sup>'+d+'</sup>)');
     }
-    mtOut.textContent='log_b(a) = '+crit.toFixed(3)+' | '+caseStr+' -> T(n) = '+bound;
+    mtOut.innerHTML='log<sub>b</sub>(a) = '+crit.toFixed(3)+' | '+caseStr+' &rarr; T(n) = '+bound;
     renderMtSvg(a,b,d,caseNum);
   }
   [aEl,bEl,dEl].forEach(function(el){if(el)el.addEventListener('input',evalMT);});

@@ -80,11 +80,11 @@
 <h3>1.1 Case 1: No Overflow (Leaf Has Space)</h3>
 <div class="step">
 <strong>Algorithm:</strong><br/>
-  1. Traverse from root to the correct leaf (log_d n I/Os)<br/>
+  1. Traverse from root to the correct leaf (log<sub>d</sub> n I/Os)<br/>
   2. Insert (key, RID) into the leaf in sorted order<br/>
   3. Write the modified leaf back to disk<br/>
 <br/>
-<strong>I/O cost:</strong> log_d(n) reads + 1 write to leaf + possible write to parent (if parent pointer updated)
+<strong>I/O cost:</strong> log<sub>d</sub>(n) reads + 1 write to leaf + possible write to parent (if parent pointer updated)
 </div>
 <div class="formula">
 Example: Insert key=38 into a leaf [30, 35, __, __]  (d=2, max 2d=4 entries, currently 2)
@@ -201,7 +201,7 @@ Parent loses a key → may trigger underflow in parent → recurse upward
 <li>Splits propagate upward; the tree grows by creating a new root when the root splits</li>
 <li>B+ tree deletion: find leaf, delete, redistribute if possible, else merge (pull-down separator from parent)</li>
 <li>Merges propagate upward; the tree shrinks by deleting the root when it becomes empty</li>
-<li>All operations cost O(log_d n) I/Os; bulk loading costs O(n) I/Os and should be preferred for initial index construction</li>
+<li>All operations cost O(log<sub>d</sub> n) I/Os; bulk loading costs O(n) I/Os and should be preferred for initial index construction</li>
 </ul>
 <nav aria-label="Lecture sequence" class="nav-bar">
 <a class="nav-btn" href="L36.html">← L36: B+ Tree Structure &amp; Search</a>

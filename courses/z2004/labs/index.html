@@ -124,7 +124,7 @@ def build_school_db(conn: sqlite3.Connection) -&gt; None:
         &quot;&quot;&quot;
         DROP TABLE IF EXISTS Enrolment;
         DROP TABLE IF EXISTS Course;</pre>
-<div class="mat-pills"><a class="mat-pill" href="../code/db01_er_ddl_constraints.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB01_ER_DDL_and_Constraints.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB01_ER_DDL_and_Constraints.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../notes/M01_ER_and_Relational_Model_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../code/db01_er_ddl_constraints.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB01_ER_DDL_and_Constraints.ipynb" download="DB01_ER_DDL_and_Constraints.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB01_ER_DDL_and_Constraints.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../notes/M01_ER_and_Relational_Model_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="schema" data-search="lab 2 relational algebra engine set algebra · select, project, natural join, division evaluates selection, projection, natural join, and relational division directly over python tuple sets.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Lab 2</span><span class="lab-explorer-meta">Set algebra · Select, Project, Natural Join, Division</span></div>
@@ -142,7 +142,7 @@ def select(rel: Relation, pred: Callable[[Row], bool]) -&gt; Relation:
     return [dict(r) for r in rel if pred(r)]
 
 </pre>
-<div class="mat-pills"><a class="mat-pill" href="../code/db02_relational_algebra.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB02_Relational_Algebra_Engine.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB02_Relational_Algebra_Engine.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../notes/M02_Relational_Algebra_and_Calculus_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../code/db02_relational_algebra.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB02_Relational_Algebra_Engine.ipynb" download="DB02_Relational_Algebra_Engine.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB02_Relational_Algebra_Engine.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../notes/M02_Relational_Algebra_and_Calculus_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="sql" data-search="lab 3 sql joins, views, ctes &amp; window functions sqlite3 · dense_rank(), moving frames, recursive ctes executes multi-table joins, non-materialized views, ranking windows, and recursive hierarchy walks.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Lab 3</span><span class="lab-explorer-meta">SQLite3 · DENSE_RANK(), moving frames, recursive CTEs</span></div>
@@ -160,7 +160,7 @@ def run_tests() -&gt; None:
         CREATE TABLE FoodItems (ItemID TEXT PRIMARY KEY, Name TEXT UNIQUE, Category TEXT, Price REAL);
         CREATE TABLE Orders (OrderID INT PRIMARY KEY, StudentID TEXT, ItemName TEXT, Qty INT);
 </pre>
-<div class="mat-pills"><a class="mat-pill" href="../code/db03_sql_joins_views_windows.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB03_SQL_Joins_CTEs_Window_Functions.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB03_SQL_Joins_CTEs_Window_Functions.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../notes/M03_SQL_Foundations_to_Advanced_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../code/db03_sql_joins_views_windows.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB03_SQL_Joins_CTEs_Window_Functions.ipynb" download="DB03_SQL_Joins_CTEs_Window_Functions.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB03_SQL_Joins_CTEs_Window_Functions.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../notes/M03_SQL_Foundations_to_Advanced_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="norm" data-search="lab 4 normalization: fd closure &amp; bcnf checker closure o(|f|*|r|) · candidate keys &amp; lossless tests computes attribute closures x+, enumerates candidate keys, and checks bcnf and binary lossless joins.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Lab 4</span><span class="lab-explorer-meta">Closure O(|F|*|R|) · Candidate keys & lossless tests</span></div>
@@ -178,10 +178,10 @@ def attribute_closure(attrs: frozenset[str], fds: list[FD]) -&gt; frozenset[str]
     closure = set(attrs)
     changed = True
     while changed:</pre>
-<div class="mat-pills"><a class="mat-pill" href="../code/db04_normalization_fd_checker.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB04_Normalization_FD_and_BCNF_Checker.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB04_Normalization_FD_and_BCNF_Checker.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../notes/M04_Normalization_and_FD_Theory_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../code/db04_normalization_fd_checker.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB04_Normalization_FD_and_BCNF_Checker.ipynb" download="DB04_Normalization_FD_and_BCNF_Checker.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB04_Normalization_FD_and_BCNF_Checker.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../notes/M04_Normalization_and_FD_Theory_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="indexing" data-search="lab 5 b+ tree range scans &amp; query plans o(log_f n) range scan · explain query plan compares full table scans against composite b+ tree index lookups using sqlite query plans.">
-<div class="lab-explorer-head"><span class="lab-explorer-meta">Lab 5</span><span class="lab-explorer-meta">O(log_F N) range scan · EXPLAIN QUERY PLAN</span></div>
+<div class="lab-explorer-head"><span class="lab-explorer-meta">Lab 5</span><span class="lab-explorer-meta">O(log<sub>F</sub> N) range scan · EXPLAIN QUERY PLAN</span></div>
 <h2 style="margin:0 0 6px;font-size:1.12rem;">B+ Tree Range Scans & Query Plans</h2>
 <p style="margin:0 0 8px;color:var(--ink2);font-size:0.92rem;">Compares full table scans against composite B+ tree index lookups using SQLite query plans.</p>
 <div class="lab-code-bar"><span>Python Preview</span><button class="lab-copy-btn" type="button">Copy Snippet</button></div>
@@ -196,10 +196,10 @@ class BPlusLeaf:
         self.keys: list[int] = []
         self.vals: list[str] = []
         self.next: BPlusLeaf | None = None</pre>
-<div class="mat-pills"><a class="mat-pill" href="../code/db05_bplus_indexing_plans.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB05_BPlus_Tree_and_Query_Plans.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB05_BPlus_Tree_and_Query_Plans.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../notes/M05_Storage_and_BPlus_Indexing_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../code/db05_bplus_indexing_plans.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB05_BPlus_Tree_and_Query_Plans.ipynb" download="DB05_BPlus_Tree_and_Query_Plans.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB05_BPlus_Tree_and_Query_Plans.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../notes/M05_Storage_and_BPlus_Indexing_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="indexing" data-search="lab 6 acid transactions &amp; conflict serializability precedence graph o(n^2) · rollback atomicity tests transaction rollback atomicity in sqlite and detects precedence-graph cycles.">
-<div class="lab-explorer-head"><span class="lab-explorer-meta">Lab 6</span><span class="lab-explorer-meta">Precedence graph O(n^2) · Rollback atomicity</span></div>
+<div class="lab-explorer-head"><span class="lab-explorer-meta">Lab 6</span><span class="lab-explorer-meta">Precedence graph O(n<sup>2</sup>) · Rollback atomicity</span></div>
 <h2 style="margin:0 0 6px;font-size:1.12rem;">ACID Transactions & Conflict Serializability</h2>
 <p style="margin:0 0 8px;color:var(--ink2);font-size:0.92rem;">Tests transaction rollback atomicity in SQLite and detects precedence-graph cycles.</p>
 <div class="lab-code-bar"><span>Python Preview</span><button class="lab-copy-btn" type="button">Copy Snippet</button></div>
@@ -214,7 +214,7 @@ def is_conflict_serializable(schedule: list[tuple[str, str, str]]) -&gt; tuple[b
     Each operation is (txn_id, &#x27;R&#x27;|&#x27;W&#x27;, item).
     &quot;&quot;&quot;
     txns = sorted({t for t, _, _ in schedule})</pre>
-<div class="mat-pills"><a class="mat-pill" href="../code/db06_acid_transactions_serializability.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB06_ACID_Transactions_and_Serializability.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB06_ACID_Transactions_and_Serializability.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../notes/M06_Transactions_Recovery_NoSQL_Summary.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../code/db06_acid_transactions_serializability.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB06_ACID_Transactions_and_Serializability.ipynb" download="DB06_ACID_Transactions_and_Serializability.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB06_ACID_Transactions_and_Serializability.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../notes/M06_Transactions_Recovery_NoSQL_Summary.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="indexing" data-search="lab 7 query optimization &amp; join cost models bnl, sort-merge, grace hash i/o · indexed search models disk page i/o across block nested-loop, sort-merge, and grace hash joins with sqlite plans.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Lab 7</span><span class="lab-explorer-meta">BNL, Sort-Merge, Grace Hash I/O · Indexed SEARCH</span></div>
@@ -232,7 +232,7 @@ def cost_block_nested_loop(b_outer: int, b_inner: int, mem_pages: int) -&gt; int
     if mem_pages &lt; 3:
         raise ValueError(&quot;Need at least 3 buffer pages (M-2 outer, 1 inner, 1 output)&quot;)
     chunks = math.ceil(b_outer / (mem_pages - 2))</pre>
-<div class="mat-pills"><a class="mat-pill" href="../code/db07_query_optimization_joins.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB07_Query_Optimization_Join_Algorithms.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB07_Query_Optimization_Join_Algorithms.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../resources/Z2004_Worked_SQL_and_Normalization_Workbook.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../code/db07_query_optimization_joins.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB07_Query_Optimization_Join_Algorithms.ipynb" download="DB07_Query_Optimization_Join_Algorithms.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB07_Query_Optimization_Join_Algorithms.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../resources/Z2004_Worked_SQL_and_Normalization_Workbook.pdf">Summary PDF</a></div>
 </article>
 <article class="lab-explorer-card" data-topic="nosql" data-search="lab 8 nosql document &amp; graph patterns vs. sqlite json1 aggregation &amp; bfs hops vs. recursive cte parity demonstrates json document queries and bfs property-graph traversal matching sqlite parity.">
 <div class="lab-explorer-head"><span class="lab-explorer-meta">Lab 8</span><span class="lab-explorer-meta">JSON1 aggregation & BFS hops vs. recursive CTE parity</span></div>
@@ -250,7 +250,7 @@ def build_document_store(orders: list[dict]) -&gt; dict[str, dict]:
 
 
 def document_revenue_by_region(doc_store: dict[str, dict]) -&gt; dict[str, float]:</pre>
-<div class="mat-pills"><a class="mat-pill" href="../code/db08_nosql_document_graph.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB08_NoSQL_Document_Graph_Patterns.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB08_NoSQL_Document_Graph_Patterns.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../resources/Z2004_Worked_SQL_and_Normalization_Workbook.pdf">Summary PDF</a></div>
+<div class="mat-pills"><a class="mat-pill" href="../code/db08_nosql_document_graph.py">Python (.py)</a> <a class="mat-pill mat-pill-lab" href="DB08_NoSQL_Document_Graph_Patterns.ipynb" download="DB08_NoSQL_Document_Graph_Patterns.ipynb">Notebook (.ipynb)</a> <a class="mat-pill mat-pill-lab" href="https://colab.research.google.com/github/inyalala/iitmz-teaching-site/blob/main/courses/z2004/labs/DB08_NoSQL_Document_Graph_Patterns.ipynb" rel="noopener" target="_blank">Colab ↗</a> <a class="mat-pill mat-pill-notes" href="../resources/Z2004_Worked_SQL_and_Normalization_Workbook.pdf">Summary PDF</a></div>
 </article>
 </div>
 

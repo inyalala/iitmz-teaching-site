@@ -192,7 +192,7 @@ CREATE INDEX idx_dept_salary ON employees(dept_id, salary);
 <h3>4.5 Covering Indexes (Index-Only Scans)</h3>
 <div class="concept">
 <h3>Covering Index</h3>
-<p>An index <em>covers</em> a query if all columns referenced in the query (SELECT list + WHERE + JOIN ON) are present in the index. The executor can answer the query entirely from the index without accessing the heap file. Cost = O(log_d n + output pages in index): no heap I/Os.</p>
+<p>An index <em>covers</em> a query if all columns referenced in the query (SELECT list + WHERE + JOIN ON) are present in the index. The executor can answer the query entirely from the index without accessing the heap file. Cost = O(log<sub>d</sub> n + output pages in index): no heap I/Os.</p>
 </div>
 <div class="formula">
 CREATE INDEX idx_covering ON employees(dept_id, salary, name);
@@ -220,7 +220,7 @@ ALTER DATABASE MyDB SET AUTO_UPDATE_STATISTICS ON;
 <h2>6. Summary</h2>
 <ul>
 <li>Join order affects query cost by orders of magnitude; n tables have n! orderings</li>
-<li>The System R dynamic programming optimizer finds the optimal left-deep join tree in O(2^n) time using interesting orders</li>
+<li>The System R dynamic programming optimizer finds the optimal left-deep join tree in O(2<sup>n</sup>) time using interesting orders</li>
 <li>EXPLAIN / EXPLAIN ANALYZE shows the physical plan; look for unexpected seq scans, bad cardinality estimates, and wrong join algorithms</li>
 <li>Key tuning: create indexes on filter/join columns, write sargable predicates, use composite and covering indexes</li>
 <li>Keep statistics current with ANALYZE; stale stats cause plan regressions</li>

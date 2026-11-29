@@ -79,7 +79,7 @@
 <p>We saw in L35 that sorted files support O(log B) search but O(B) insert/delete. We need a data structure that gives us O(log B) for <em>all</em> operations. Binary search trees (BSTs) do this in memory, but on disk each BST node visit is one page I/O, and BSTs can be tall and unbalanced. B+ trees solve both problems:</p>
 <ul>
 <li><strong>High fan-out</strong>: each internal node stores hundreds of key pointers, keeping the tree compact (typically 2–4 levels for billion-record tables)</li>
-<li><strong>Always balanced</strong>: all leaf nodes are at the same depth; guaranteed O(log_d n) height</li>
+<li><strong>Always balanced</strong>: all leaf nodes are at the same depth; guaranteed O(log<sub>d</sub> n) height</li>
 <li><strong>Sequential access</strong>: leaf nodes are linked in a doubly linked list, enabling efficient range scans without traversing the tree again</li>
 </ul>
 <h2>2. B+ Tree Structure</h2>
@@ -126,7 +126,7 @@ Leaf node:
 <h2>3. Height and Fan-Out</h2>
 <p>The height of a B+ tree with <em>n</em> records and fan-out <em>F</em> (number of children per internal node) is:</p>
 <div class="key-eq">
-Height = ⌈log_F(n / d)⌉ + 1  ≈  log_F(n)
+Height = ⌈log<sub>F</sub>(n / d)⌉ + 1  ≈  log<sub>F</sub>(n)
 </div>
 <p>With F = 200 and n = 1,000,000 records: height ≈ log₂₀₀(1,000,000) ≈ 2.6, so <strong>3 levels</strong>. This means finding any record requires reading at most 3 pages from disk: a notable property that holds even for tables with billions of rows (height ≈ 4).</p>
 <h2>4. Search Operations</h2>
@@ -140,7 +140,7 @@ findEqual(42):
             ↓ (42 is between 30 and 45, follow middle pointer)
   Leaf [38|RID_a | 42|RID_b | 44|RID_c] → FOUND: RID_b
 </div>
-<p><strong>I/O cost</strong>: height of tree = O(log_d n). For a million-record table with height 3: <strong>3 page reads</strong> to find any record.</p>
+<p><strong>I/O cost</strong>: height of tree = O(log<sub>d</sub> n). For a million-record table with height 3: <strong>3 page reads</strong> to find any record.</p>
 <h3>4.2 Range Scan: findRange(lo, hi)</h3>
 <p>A range scan takes advantage of the leaf linked list:</p>
 <ol>
@@ -161,7 +161,7 @@ findRange(30, 50):
 <tbody>
 <tr><td>Physical order</td><td>Pages sorted by index key</td><td>No ordering constraint</td></tr>
 <tr><td>Data entry format</td><td>Format 1 (leaf = actual record)</td><td>Format 2 or 3 (leaf = RID)</td></tr>
-<tr><td>Range scan I/O</td><td>log_d(n) + pages_in_range</td><td>log_d(n) + matching_records (worst)</td></tr>
+<tr><td>Range scan I/O</td><td>log<sub>d</sub>(n) + pages_in_range</td><td>log<sub>d</sub>(n) + matching_records (worst)</td></tr>
 <tr><td>Number per table</td><td>At most one</td><td>Many</td></tr>
 <tr><td>Insert/delete</td><td>More expensive (must maintain heap order)</td><td>Independent</td></tr>
 </tbody>
@@ -182,7 +182,7 @@ findRange(30, 50):
 <h2>7. Summary</h2>
 <ul>
 <li>A B+ tree of order d stores d–2d keys per node; all leaves at the same depth; leaves linked in sorted order</li>
-<li>Equality search: follow pointers from root to leaf in O(log_d n) I/Os</li>
+<li>Equality search: follow pointers from root to leaf in O(log<sub>d</sub> n) I/Os</li>
 <li>Range scan: reach first qualifying leaf, then scan the linked list</li>
 <li>Clustered B+ trees store records in the leaves; unclustered trees store RIDs requiring an extra I/O per record</li>
 <li>High fan-out (hundreds of pointers per node) keeps tree height at 2–4 even for billion-record tables</li>

@@ -97,6 +97,76 @@ class TestPortalHtmlIntegrity(unittest.TestCase):
 
         self.assertGreater(checked_links, 500)
 
+    def test_local_ipynb_links_force_download(self) -> None:
+        import re
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        anchor_re = re.compile(r"<a\b[^>]*>", re.IGNORECASE | re.DOTALL)
+        href_re = re.compile(r"""href\s*=\s*(['"])([^'"]+)\1""", re.IGNORECASE)
+        download_re = re.compile(r"\bdownload(?:\s*=|\b)", re.IGNORECASE)
+        checked = 0
+        for html_path in sorted(root.rglob("*.html")):
+            if "node_modules" in html_path.parts:
+                continue
+            text = html_path.read_text(encoding="utf-8", errors="replace")
+            for tag in anchor_re.findall(text):
+                m = href_re.search(tag)
+                if not m:
+                    continue
+                href = m.group(2)
+                if href.startswith(("http://", "https://", "mailto:", "#", "javascript:", "data:")):
+                    continue
+                clean_href = href.split("#", 1)[0].split("?", 1)[0].lower()
+                if clean_href.endswith(".ipynb"):
+                    checked += 1
+                    self.assertIsNotNone(
+                        download_re.search(tag),
+                        f"{html_path.relative_to(root)}: local .ipynb link missing download attr: {tag}",
+                    )
+        self.assertGreater(checked, 100)
+
+    def test_no_raw_ascii_math_in_prose(self) -> None:
+        import re
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        strip_re = re.compile(r"<(script|style|pre)\b[^>]*>.*?</\1>", re.IGNORECASE | re.DOTALL)
+        attr_re = re.compile(r"""(?:data-search|title|alt|aria-label|content|href|id|class)\s*=\s*(['"]).*?\1""", re.IGNORECASE | re.DOTALL)
+        caret_re = re.compile(r"[A-Za-z0-9\)]\^[A-Za-z0-9\(]")
+        log_re = re.compile(r"\blog_[0-9a-z]\b")
+        asymp_re = re.compile(r"\b(?:Theta|Omega)\(")
+        for html_path in sorted(root.rglob("*.html")):
+            if "node_modules" in html_path.parts:
+                continue
+            text = html_path.read_text(encoding="utf-8", errors="replace")
+            cleaned = strip_re.sub(" ", text)
+            cleaned = attr_re.sub(" ", cleaned)
+            rel = html_path.relative_to(root)
+            self.assertIsNone(caret_re.search(cleaned), f"{rel}: raw ASCII caret math found: {caret_re.search(cleaned)}")
+            self.assertIsNone(log_re.search(cleaned), f"{rel}: raw ASCII log_ base found: {log_re.search(cleaned)}")
+            self.assertIsNone(asymp_re.search(cleaned), f"{rel}: raw ASCII Theta/Omega found: {asymp_re.search(cleaned)}")
+
+    def test_question_bank_depth_and_counts(self) -> None:
+        import re
+        from pathlib import Path
+
+        root = Path(__file__).resolve().parents[1]
+        for rel, min_total, min_panel in [
+            ("courses/z5007/question-bank/index.html", 75, 5),
+            ("courses/dm-scale/question-bank/index.html", 60, 4),
+            ("courses/z2004/question-bank/index.html", 66, 1),
+            ("courses/z5008/question-bank/index.html", 68, 1),
+        ]:
+            text = (root / rel).read_text(encoding="utf-8")
+            q_count = len(re.findall(r'<div class="q-item"', text))
+            self.assertGreaterEqual(q_count, min_total, f"{rel}: expected >= {min_total} questions, got {q_count}")
+            panels = re.split(r'<div class="qs-panel[^"]*"', text)[1:]
+            self.assertGreaterEqual(len(panels), 15, f"{rel}: expected >= 15 tier panels")
+            for idx, panel in enumerate(panels):
+                cnt = len(re.findall(r'<div class="q-item"', panel))
+                self.assertGreaterEqual(cnt, min_panel, f"{rel} panel {idx}: expected >= {min_panel} questions, got {cnt}")
+
 
 if __name__ == "__main__":
     unittest.main()

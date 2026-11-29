@@ -155,7 +155,7 @@ Directory (header pages):
 <tbody>
 <tr><td>Heap</td><td>B</td><td>B/2</td><td>B</td><td>2</td><td>B/2 + 1</td></tr>
 <tr><td>Sorted</td><td>B</td><td>log₂B</td><td>log₂B + pages</td><td>B</td><td>B</td></tr>
-<tr><td>Clustered B+ tree</td><td>B</td><td>log_d(B)</td><td>log_d(B) + pages</td><td>log_d(B)</td><td>log_d(B)</td></tr>
+<tr><td>Clustered B+ tree</td><td>B</td><td>log<sub>d</sub>(B)</td><td>log<sub>d</sub>(B) + pages</td><td>log<sub>d</sub>(B)</td><td>log<sub>d</sub>(B)</td></tr>
 </tbody>
 </table></div>
 <p>The clustered B+ tree is clearly superior for mixed workloads. It matches sorted file performance for scans and equality searches, lowering insert/delete cost from O(B) to O(log B).</p>

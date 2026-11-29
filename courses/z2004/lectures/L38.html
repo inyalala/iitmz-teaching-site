@@ -104,7 +104,7 @@ Key=22 → bucket 2 → page at disk[2]  (collision with Key=10)
 <h3>2.1 Key Concepts</h3>
 <ul>
 <li><strong>Directory</strong>: an array of pointers to buckets; its size is a power of 2</li>
-<li><strong>Global depth (GD)</strong>: number of bits of h(k) used to index into the directory; directory has 2^GD entries</li>
+<li><strong>Global depth (GD)</strong>: number of bits of h(k) used to index into the directory; directory has 2<sup>GD</sup> entries</li>
 <li><strong>Local depth (LD)</strong>: number of bits used by a specific bucket; LD ≤ GD; multiple directory entries may point to the same bucket (LD &lt; GD)</li>
 </ul>
 <div class="formula">
@@ -150,9 +150,9 @@ Redistribute B0's entries accordingly
 <div class="table-wrap"><table>
 <thead><tr><th>Property</th><th>Hash Index</th><th>B+ Tree</th></tr></thead>
 <tbody>
-<tr><td>Equality search</td><td>O(1) (ideal)</td><td>O(log_d n)</td></tr>
-<tr><td>Range search</td><td>Not supported</td><td>O(log_d n + pages)</td></tr>
-<tr><td>Insert / Delete</td><td>O(1) amortized</td><td>O(log_d n)</td></tr>
+<tr><td>Equality search</td><td>O(1) (ideal)</td><td>O(log<sub>d</sub> n)</td></tr>
+<tr><td>Range search</td><td>Not supported</td><td>O(log<sub>d</sub> n + pages)</td></tr>
+<tr><td>Insert / Delete</td><td>O(1) amortized</td><td>O(log<sub>d</sub> n)</td></tr>
 <tr><td>Overflow handling</td><td>Overflow chains (extendible) or splits</td><td>Node splits (clean)</td></tr>
 <tr><td>Order-based operations</td><td>Impossible</td><td>ORDER BY, MIN, MAX, GROUP BY</td></tr>
 <tr><td>Typical use</td><td>Hash joins, equality-only lookups</td><td>General purpose; default index</td></tr>
@@ -177,7 +177,7 @@ CREATE TABLE t (..., INDEX idx_hash HASH (col) WITH (BUCKET_COUNT=1000000));
 <ul>
 <li><strong>L34</strong>: Disk architecture, pages, and the buffer pool: the physical foundation</li>
 <li><strong>L35</strong>: File organizations: heap (O(1) insert), sorted (O(log B) search), clustered</li>
-<li><strong>L36</strong>: B+ tree structure, search, and fan-out: O(log_d n) for all operations</li>
+<li><strong>L36</strong>: B+ tree structure, search, and fan-out: O(log<sub>d</sub> n) for all operations</li>
 <li><strong>L37</strong>: B+ tree splits and merges: maintaining balance during insert/delete</li>
 <li><strong>L38</strong>: Hash indexes: O(1) equality lookups; extendible hashing for dynamic growth</li>
 </ul>

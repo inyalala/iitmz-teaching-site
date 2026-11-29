@@ -180,9 +180,9 @@ P  = number of buffer frames available
 <thead><tr><th>Operation</th><th>I/O Cost</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><td>Full table scan (heap)</td><td>B</td><td>Sequential, one pass</td></tr>
-<tr><td>Index lookup (B+ tree)</td><td>log_d(B) + 1</td><td>d = fill factor, log depth + leaf</td></tr>
-<tr><td>Sort (external merge sort)</td><td>2B · ⌈log_{B-1}(B/P)⌉ + B</td><td>Multiple passes over data</td></tr>
-<tr><td>Simple nested loop join</td><td>B_R + B_R · B_S</td><td>Worst case, no index</td></tr>
+<tr><td>Index lookup (B+ tree)</td><td>log<sub>d</sub>(B) + 1</td><td>d = fill factor, log depth + leaf</td></tr>
+<tr><td>Sort (external merge sort)</td><td>2B · ⌈log<sub>B-1</sub>(B/P)⌉ + B</td><td>Multiple passes over data</td></tr>
+<tr><td>Simple nested loop join</td><td>B<sub>R</sub> + B<sub>R</sub> · B<sub>S</sub></td><td>Worst case, no index</td></tr>
 </tbody>
 </table></div>
 <h2>6. Pre-fetching and Write-Ahead</h2>
